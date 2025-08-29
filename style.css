@@ -1,0 +1,131 @@
+:root{
+  --bg:#0f172a;           /* slate-900 */
+  --card:#111827;         /* gray-900 */
+  --muted:#9ca3af;        /* gray-400 */
+  --text:#e5e7eb;         /* gray-200 */
+  --primary:#6366f1;      /* indigo-500 */
+  --primary-2:#8b5cf6;    /* violet-500 */
+  --danger:#ef4444;       /* red-500 */
+  --ok:#22c55e;           /* green-500 */
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,'Helvetica Neue',Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 600px at 90% -20%, rgba(139,92,246,.25), rgba(99,102,241,.0) 60%),
+    radial-gradient(800px 600px at -10% 110%, rgba(99,102,241,.25), rgba(99,102,241,.0) 60%),
+    var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.app{width:100%;max-width:900px}
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:24px;
+  backdrop-filter: blur(6px);
+}
+
+.hidden{display:none}
+
+h1{margin:.2rem 0 1rem 0;font-size:clamp(1.4rem, 2.5vw, 2rem)}
+h2{margin:.2rem 0 0.8rem 0}
+.mt{margin-top:1.2rem}
+.subtitle{color:var(--muted);margin-top:-.3rem;margin-bottom:1rem}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+@media(min-width:640px){ .grid{ grid-template-columns:repeat(3,1fr); } }
+
+label span{display:block;margin:0 0 6px 2px;color:var(--muted);font-size:.9rem}
+input[type="text"]{
+  width:100%;
+  background:#0b1220;
+  color:var(--text);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:12px 14px;
+  outline:none;
+}
+input[type="text"]:focus{border-color:var(--primary)}
+
+.btn{
+  appearance:none;border:0;border-radius:12px;padding:12px 16px;
+  background:#1f2937;color:var(--text);cursor:pointer;
+  transition:transform .04s ease, filter .2s ease, background .2s ease, opacity .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(90deg, var(--primary), var(--primary-2));}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.btn.danger-outline{background:transparent;border:1px solid var(--danger);color:var(--danger)}
+
+.topbar{
+  display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;
+}
+.topbar .info{display:flex;gap:12px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+.topbar .timer{font-weight:600}
+
+.progress-wrap{
+  position:relative;height:16px;background:#0b1220;border:1px solid rgba(255,255,255,.06);
+  border-radius:999px;overflow:hidden;margin-bottom:18px;
+}
+.progress-bar{
+  height:100%;background:linear-gradient(90deg, var(--primary), var(--primary-2));
+  width:0%;transition:width .3s ease;
+}
+.progress-text{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--muted)
+}
+
+#question-text{margin:8px 0 12px 0}
+
+.options{
+  display:grid;gap:10px;
+}
+.option{
+  border:1px solid rgba(255,255,255,.08);
+  background:#0b1220;
+  padding:12px 14px;border-radius:12px;cursor:pointer;
+  display:flex;gap:10px;align-items:center;
+  transition:border .15s ease, background .15s ease, transform .03s;
+}
+.option:hover{border-color:rgba(255,255,255,.18)}
+.option input{accent-color:var(--primary)}
+.option.selected{outline:2px solid var(--primary); background:rgba(99,102,241,.08)}
+.option.correct{outline:2px solid var(--ok)}
+.option.wrong{outline:2px solid var(--danger)}
+.option.disabled{opacity:.8;cursor:not-allowed}
+
+.actions{margin-top:14px;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.actions.between{justify-content:space-between}
+.right-actions{display:flex;gap:10px}
+
+.score-box{
+  margin:16px 0 8px 0;
+  padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#0b1220;
+}
+.message{font-size:1.05rem;margin-top:10px}
+
+.ranking{
+  border:1px solid rgba(255,255,255,.08);
+  background:#0b1220;border-radius:12px;padding:12px;overflow:auto;
+}
+.ranking table{width:100%;border-collapse:collapse}
+.ranking th,.ranking td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+.ranking th{color:var(--muted);font-weight:600}
+.ranking tr:last-child td{border-bottom:0}
